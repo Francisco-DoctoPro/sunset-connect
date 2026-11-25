@@ -1,4 +1,4 @@
-import { ButtonHTMLAttributes, forwardRef } from "react";
+import { ButtonHTMLAttributes, forwardRef, Ref } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -12,7 +12,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? "span" : "button"; // Simple asChild handling for Next Link wrapping
     return (
       <Comp
-        ref={ref as any}
+        ref={ref as Ref<HTMLButtonElement & HTMLSpanElement>}
         className={cn(
           "inline-flex items-center justify-center rounded-2xl font-sans font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-coral disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           {

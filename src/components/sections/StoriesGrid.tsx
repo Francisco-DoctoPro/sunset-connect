@@ -73,7 +73,7 @@ export function StoriesGrid() {
                     </p>
                   </div>
                 </Link>
-                {idx === 0 && <div className="hidden lg:block h-[1px] w-full bg-brand-midnight/10 my-6" />}
+                {idx < otherStories.length - 1 && <div className="hidden lg:block h-[1px] w-full bg-brand-midnight/10 my-6" />}
               </div>
             ))}
           </div>

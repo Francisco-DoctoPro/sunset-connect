@@ -99,24 +99,10 @@ export const config = {
       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800&h=500",
       link: "https://fintezia.com",
       isFeatured: false,
-    },
-    {
-      id: "s3",
-      slug: "nectar-cuadra-colaboracion",
-      category: "COLABORACIÓN",
-      title: "Estudio Néctar diseña la identidad de La Cuadra",
-      summary: "Una colaboración que nació en nuestra primera sesión de Sunset Connect.",
-      content: "Lo que comenzó como una conversación casual sobre gastronomía y estética durante la primera edición de Sunset Connect, se ha convertido en una colaboración profesional completa. Valeria Mendoza, directora de Estudio Néctar, anunció hoy el rediseño total de la identidad visual de La Cuadra, el innovador proyecto gastronómico liderado por Javier Vintimilla.\n\n'La nueva identidad refleja perfectamente el balance entre el rescate de nuestras raíces andinas y la técnica moderna que aplicamos en la cocina', comentó Javier. Esta es exactamente la clase de sinergias que Sunset Connect busca fomentar dentro de la ciudad.",
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800&h=500",
-      link: "https://example.com",
-      isFeatured: false,
     }
   ],
   partners: [
     { name: "Fintezia", logo: "/images/logo-fintezia.png", link: "https://fintezia.com" },
-    { name: "Derecho.ec", logo: "/images/derecho-ec.png", link: "https://derecho.ec/" },
-    { name: "Partner 1", logo: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" }, 
-    { name: "Partner 2", logo: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg" },
-    { name: "Partner 3", logo: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg" }
+    { name: "Derecho.ec", logo: "/images/derecho-ec.png", link: "https://derecho.ec/" }
   ]
 };
