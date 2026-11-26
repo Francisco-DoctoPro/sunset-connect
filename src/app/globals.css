@@ -12,6 +12,7 @@
   --color-brand-coral: #FF5A61;
   --color-brand-pink: #FF2EA6;
   --color-brand-yellow: #FFD23F;
+  --color-brand-orange: #FF8A3D;
   --color-brand-green: #21C87A;
   --color-brand-cyan: #1FD5E6;
 }
@@ -29,6 +30,7 @@
   --color-brand-coral: var(--color-brand-coral);
   --color-brand-pink: var(--color-brand-pink);
   --color-brand-yellow: var(--color-brand-yellow);
+  --color-brand-orange: var(--color-brand-orange);
   --color-brand-green: var(--color-brand-green);
   --color-brand-cyan: var(--color-brand-cyan);
 }

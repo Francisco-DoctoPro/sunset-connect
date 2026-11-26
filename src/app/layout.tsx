@@ -14,7 +14,14 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Sunset Connect — Conoce a quienes están moviendo la ciudad",
   description: "Una comunidad curada de emprendedores, ejecutivos, artistas y creativos que comparten historias, descubren proyectos y crean nuevas colaboraciones.",
 };

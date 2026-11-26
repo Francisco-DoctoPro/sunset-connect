@@ -37,6 +37,7 @@ export function Header() {
         <Link href="/directorio" className="hover:text-white transition-colors">La comunidad</Link>
         <Link href="/#historias" className="hover:text-white transition-colors">Historias</Link>
         <Link href="/#partners" className="hover:text-white transition-colors">Partners</Link>
+        <Link href="/pitch-night" className="text-brand-yellow hover:text-white transition-colors">Pitch Night 2027</Link>
       </nav>
 
       <div>
