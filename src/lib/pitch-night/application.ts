@@ -67,15 +67,71 @@ export const NEEDS = [
 
 export const ATTENDANCE = ["Yes", "No"] as const;
 
+// What people see for each stored option value. Values stay stable in the database;
+// only the wording shown on the page lives here.
+export const OPTION_LABELS: Record<string, string> = {
+  "Artificial Intelligence & Technology": "Inteligencia artificial y tecnología",
+  "Fintech & Financial Services": "Fintech y servicios financieros",
+  "Sustainability & Climate": "Sostenibilidad y clima",
+  "Consumer Brands": "Marcas de consumo",
+  "Fashion & Creative Industries": "Moda e industrias creativas",
+  Healthtech: "Tecnología para la salud",
+  "Food & Agritech": "Alimentos y agrotecnología",
+  Education: "Educación",
+  "Enterprise Solutions": "Soluciones empresariales",
+  "Other innovative businesses": "Otros negocios innovadores",
+
+  "Solo founder": "Solo fundador/a",
+
+  "Idea / Research": "Idea / investigación",
+  Prototype: "Prototipo",
+  MVP: "MVP",
+  "Early Traction": "Tracción inicial",
+  "Revenue Generating": "Generando ingresos",
+  Scaling: "Escalando",
+
+  "No customers yet": "Aún no tenemos clientes",
+  "Pilot customers": "Clientes piloto",
+  "Paying customers": "Clientes que pagan",
+  "Enterprise customers": "Clientes corporativos",
+
+  "Pre-revenue": "Aún sin ingresos",
+  "Under $1,000": "Menos de $1.000",
+  "$1,000–$5,000": "$1.000–$5.000",
+  "$5,000–$10,000": "$5.000–$10.000",
+  "$10,000–$50,000": "$10.000–$50.000",
+  "Over $50,000": "Más de $50.000",
+  "Prefer not to disclose": "Prefiero no decirlo",
+
+  "Angel investment": "Inversión ángel",
+  "Pre-seed": "Pre-semilla (pre-seed)",
+  Seed: "Semilla (seed)",
+  "Series A or later": "Serie A o posterior",
+
+  Investment: "Inversión",
+  "Strategic partnerships": "Alianzas estratégicas",
+  "New customers": "Nuevos clientes",
+  "Distribution partners": "Socios de distribución",
+  "Talent / Hiring": "Talento / contratación",
+  Mentorship: "Mentoría",
+  "Media exposure": "Exposición en medios",
+  "International expansion": "Expansión internacional",
+  Other: "Otro",
+
+  Yes: "Sí",
+};
+
+export const optionLabel = (value: string) => OPTION_LABELS[value] ?? value;
+
 // Bump when the consent wording below changes, so each record shows what was accepted.
-export const CONSENT_VERSION = "2026-11-26";
+export const CONSENT_VERSION = "2026-11-26-es";
 
 export const CONSENTS = {
-  accuracyConsent: "I confirm that the information submitted is accurate.",
-  privacyConsent: "I authorize Sunset Connect to review this application for event selection purposes.",
-  contactConsent: "I agree to be contacted regarding this application.",
+  accuracyConsent: "Confirmo que la información enviada es correcta.",
+  privacyConsent: "Autorizo a Sunset Connect a revisar esta aplicación para la selección del evento.",
+  contactConsent: "Acepto que me contacten en relación con esta aplicación.",
   marketingConsent:
-    "I authorize Sunset Connect to feature my company, founder profile and submitted information in its website, newsletter and social media if selected.",
+    "Si mi empresa es seleccionada, autorizo a Sunset Connect a mostrarla, junto con mi perfil como fundador/a y la información enviada, en su sitio web, boletín y redes sociales.",
 } as const;
 
 const MAX_YEAR = 2027;

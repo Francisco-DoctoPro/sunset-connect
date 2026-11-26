@@ -9,14 +9,14 @@ export const pitchNight = {
   endsAt: "2027-01-21T22:00:00-05:00",
   timeZone: "America/Guayaquil",
   city: "Cuenca, Ecuador",
-  locationLabel: "Secret Location",
+  locationLabel: "Ubicación secreta",
   // Stays null on the public page. Shared only with confirmed guests.
   venue: null as string | null,
   guests: 50,
   companies: "5–7",
   pitchMinutes: 4,
   questionMinutes: 3,
-  access: "Free access with prior application and confirmation.",
+  access: "Acceso gratuito con aplicación y confirmación previas.",
   // Keep false until the privacy policy is published (links.privacyPolicy).
   applicationsOpen: false,
 
@@ -34,7 +34,7 @@ export const pitchNight = {
   },
 
   links: {
-    becomePartner: `mailto:${config.social.email}?subject=${encodeURIComponent("Pitch Night 2027 — Partnership")}`,
+    becomePartner: `mailto:${config.social.email}?subject=${encodeURIComponent("Pitch Night 2027 — Alianza")}`,
     joinCommunity: "/",
     website: "/",
     community: "/directorio",
@@ -49,17 +49,23 @@ export const pitchNight = {
 const eventDate = new Date(pitchNight.startsAt);
 const eventEnd = new Date(pitchNight.endsAt);
 
-export const pitchNightDateLabel = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
-  month: "long",
+// "21 de enero de 2027"
+export const pitchNightDayLabel = new Intl.DateTimeFormat("es-EC", {
   day: "numeric",
+  month: "long",
   year: "numeric",
   timeZone: pitchNight.timeZone,
 }).format(eventDate);
 
-const timeFormat = new Intl.DateTimeFormat("en-GB", {
+const weekday = new Intl.DateTimeFormat("es-EC", { weekday: "long", timeZone: pitchNight.timeZone }).format(eventDate);
+
+// "Jueves 21 de enero de 2027"
+export const pitchNightDateLabel = `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${pitchNightDayLabel}`;
+
+const timeFormat = new Intl.DateTimeFormat("es-EC", {
   hour: "2-digit",
   minute: "2-digit",
+  hourCycle: "h23",
   timeZone: pitchNight.timeZone,
 });
 

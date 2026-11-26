@@ -57,7 +57,7 @@ export function PitchNightHeader() {
         scrolled ? "bg-brand-midnight/90 backdrop-blur-lg border-b border-white/10 py-3" : "bg-transparent py-5",
       )}
     >
-      <Link href="/" className="flex items-center gap-3 text-brand-white" aria-label="Sunset Connect home">
+      <Link href="/" className="flex items-center gap-3 text-brand-white" aria-label="Inicio de Sunset Connect">
         <span className="flex flex-col gap-[3px]" aria-hidden="true">
           <span className="h-[2px] w-6 bg-brand-green" />
           <span className="h-[2px] w-7 bg-brand-yellow translate-x-2" />
@@ -67,10 +67,10 @@ export function PitchNightHeader() {
       </Link>
 
       <nav className="hidden lg:flex items-center gap-9 font-sans font-medium text-sm text-brand-white/75" aria-label="Pitch Night">
-        <a href="#experience" className="hover:text-white transition-colors">Experience</a>
-        <a href="#featured" className="hover:text-white transition-colors">Featured</a>
-        <a href="#who" className="hover:text-white transition-colors">Who should apply</a>
-        <a href="#details" className="hover:text-white transition-colors">Details</a>
+        <a href="#experience" className="hover:text-white transition-colors">La experiencia</a>
+        <a href="#featured" className="hover:text-white transition-colors">Empresa destacada</a>
+        <a href="#who" className="hover:text-white transition-colors">¿Quién puede aplicar?</a>
+        <a href="#details" className="hover:text-white transition-colors">Detalles</a>
       </nav>
 
       <TrackedLink
@@ -78,7 +78,7 @@ export function PitchNightHeader() {
         location="header"
         className="h-10 px-5 inline-flex items-center rounded-2xl bg-brand-coral text-white font-sans font-semibold text-sm hover:bg-[#FF4049] transition-colors"
       >
-        Apply to Pitch
+        Aplica para presentar
       </TrackedLink>
     </header>
   );

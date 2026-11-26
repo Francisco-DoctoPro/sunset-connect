@@ -37,7 +37,7 @@ export default function Image() {
             />
           ))}
         </div>
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, opacity: 0.8 }}>SUNSET CONNECT PRESENTS</div>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, opacity: 0.8 }}>SUNSET CONNECT PRESENTA</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 128, fontWeight: 800, lineHeight: 0.95, letterSpacing: -4 }}>PITCH</div>
           <div style={{ display: "flex", fontSize: 128, fontWeight: 800, lineHeight: 0.95, letterSpacing: -4 }}>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { pitchNight, pitchNightDateLabel, pitchNightTimeLabel, type Sponsor } from "@/data/pitchNight";
-import { INDUSTRIES } from "@/lib/pitch-night/application";
+import { INDUSTRIES, optionLabel } from "@/lib/pitch-night/application";
 import { ApplicationForm } from "./ApplicationForm";
 import { HeroGraphic, TrackedLink } from "./client";
 
@@ -31,21 +31,21 @@ export function Hero() {
   const facts = [
     pitchNightDateLabel,
     pitchNight.city,
-    `${pitchNight.guests} selected guests`,
-    `${pitchNight.companies} selected companies`,
+    `${pitchNight.guests} invitados seleccionados`,
+    `${pitchNight.companies} empresas seleccionadas`,
   ];
 
   return (
     <section className="relative bg-brand-midnight text-brand-white overflow-hidden pt-28 pb-14 md:pt-32 md:pb-20 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-8 items-center">
         <div className="flex flex-col gap-6 relative z-10">
-          <Eyebrow>Sunset Connect presents</Eyebrow>
+          <Eyebrow>Sunset Connect presenta</Eyebrow>
           <h1 className="font-sans font-bold leading-[0.92] tracking-[-0.03em] text-[clamp(3.5rem,10vw,7.5rem)]">
             <span className="block">PITCH NIGHT</span>
             <span className="block text-brand-yellow">2027</span>
           </h1>
           <p className="font-serif italic text-3xl md:text-4xl leading-tight text-brand-white">
-            Ideas worth sharing. People worth meeting.
+            Ideas que vale la pena compartir. Personas que vale la pena conocer.
           </p>
           <p className="font-sans text-lg md:text-xl text-brand-white/75 max-w-xl leading-relaxed text-balance">
             Una noche para descubrir proyectos que están transformando industrias, conocer a las personas detrás de
@@ -54,10 +54,10 @@ export function Hero() {
 
           <div className="flex flex-col sm:flex-row gap-4">
             <TrackedLink href="#apply" location="hero" className={primaryButton}>
-              Apply to Pitch
+              Aplica para presentar
             </TrackedLink>
             <a href="#experience" className={outlineButtonLight}>
-              Discover the experience
+              Descubre la experiencia
             </a>
           </div>
         </div>
@@ -77,7 +77,7 @@ export function Hero() {
           ))}
         </ul>
         <div className="flex flex-col gap-1 md:text-right">
-          <span className="font-sans font-bold tracking-[0.25em] text-brand-coral text-sm">SECRET LOCATION</span>
+          <span className="font-sans font-bold tracking-[0.25em] text-brand-coral text-sm uppercase">{pitchNight.locationLabel}</span>
           <span className="font-sans text-sm text-brand-white/60 max-w-xs md:ml-auto">
             La dirección exacta será compartida únicamente con los asistentes confirmados.
           </span>
@@ -92,9 +92,9 @@ export function About() {
     <section id="experience" className="scroll-mt-20 bg-brand-cream text-brand-midnight py-24 md:py-36 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-24">
         <div className="flex flex-col gap-6">
-          <Eyebrow tone="dark">The experience</Eyebrow>
+          <Eyebrow tone="dark">La experiencia</Eyebrow>
           <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight text-balance">
-            Great ideas deserve the right audience.
+            Las grandes ideas merecen la audiencia correcta.
           </h2>
         </div>
         <div className="flex flex-col gap-6 font-sans text-lg md:text-xl leading-relaxed text-brand-midnight/80 lg:pt-14">
@@ -125,25 +125,25 @@ export function Format() {
   const items = [
     {
       figure: pitchNight.companies,
-      label: "Companies",
+      label: "Empresas",
       color: "bg-brand-green",
       text: "Seleccionaremos entre cinco y siete empresas con propuestas interesantes, potencial de crecimiento e historias que merecen ser compartidas.",
     },
     {
       figure: String(pitchNight.pitchMinutes),
-      label: "Minutes to Pitch",
+      label: "Minutos para presentar",
       color: "bg-brand-yellow",
       text: "Cada empresa tendrá cuatro minutos para presentar su proyecto, producto, tracción y visión.",
     },
     {
       figure: String(pitchNight.questionMinutes),
-      label: "Minutes of Questions",
+      label: "Minutos de preguntas",
       color: "bg-brand-coral",
       text: "Un espacio breve para preguntas y conversación con los asistentes.",
     },
     {
       figure: String(pitchNight.guests),
-      label: "Selected Guests",
+      label: "Invitados seleccionados",
       color: "bg-brand-orange",
       text: "Una audiencia curada de empresarios, emprendedores, ejecutivos, inversionistas, profesionales y creativos.",
     },
@@ -153,8 +153,8 @@ export function Format() {
     <section className="bg-brand-white text-brand-midnight py-24 md:py-32 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto flex flex-col gap-16 md:gap-24">
         <div className="flex flex-col gap-6 max-w-3xl">
-          <Eyebrow tone="dark">The format</Eyebrow>
-          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">One night. Four numbers.</h2>
+          <Eyebrow tone="dark">El formato</Eyebrow>
+          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Una noche. Cuatro cifras.</h2>
         </div>
 
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-14">
@@ -171,10 +171,10 @@ export function Format() {
         </ol>
 
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-24 border-t border-brand-midnight/10 pt-12 md:pt-16">
-          <h3 className="font-sans font-bold text-3xl md:text-4xl leading-tight tracking-tight">What happens after the pitch?</h3>
+          <h3 className="font-sans font-bold text-3xl md:text-4xl leading-tight tracking-tight">¿Qué pasa después de las presentaciones?</h3>
           <p className="font-sans text-lg md:text-xl leading-relaxed text-brand-midnight/80">
             El verdadero valor comienza después de las presentaciones. Habrá tiempo para conversar, conocer a los
-            founders, compartir experiencias y explorar oportunidades de colaboración.
+            fundadores, compartir experiencias y explorar oportunidades de colaboración.
           </p>
         </div>
       </div>
@@ -196,13 +196,13 @@ export function FeaturedCompany() {
             <Image src={company.logo} alt={company.name} fill sizes="(max-width: 1024px) 70vw, 35vw" className="object-contain" />
           </div>
           <span className="absolute top-6 left-6 rounded-full bg-brand-midnight text-brand-white font-sans text-xs font-semibold tracking-widest uppercase px-3 py-1.5">
-            Confirmed participant
+            Participante confirmado
           </span>
         </div>
 
         <div className="order-1 lg:order-2 flex flex-col gap-6">
-          <Eyebrow tone="dark">Featured company</Eyebrow>
-          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Meet Fintezia</h2>
+          <Eyebrow tone="dark">Empresa destacada</Eyebrow>
+          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Conoce a Fintezia</h2>
           <div className="flex flex-col gap-5 font-sans text-lg leading-relaxed text-brand-midnight/80">
             <p>
               Fintezia es una fintech ecuatoriana que está construyendo un ecosistema financiero inteligente para
@@ -231,7 +231,7 @@ export function FeaturedCompany() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-2xl bg-brand-midnight text-brand-white font-sans font-semibold text-lg hover:bg-brand-cobalt transition-colors"
             >
-              Discover Fintezia <span aria-hidden="true">↗</span>
+              Descubre Fintezia <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -244,7 +244,7 @@ export function WhoShouldApply() {
   const requirements = [
     "Tener un proyecto o empresa en funcionamiento o en fase avanzada de desarrollo.",
     "Contar con un producto, servicio o propuesta de valor definida.",
-    "Tener un founder o representante disponible para presentar.",
+    "Tener un fundador/a o representante disponible para presentar.",
     "Estar dispuesto a compartir la historia y visión del proyecto.",
     "Tener interés genuino en generar conexiones y colaborar.",
   ];
@@ -255,9 +255,9 @@ export function WhoShouldApply() {
       <div className="max-w-[1440px] mx-auto flex flex-col gap-16">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-24">
           <div className="flex flex-col gap-6">
-            <Eyebrow>Who should apply?</Eyebrow>
+            <Eyebrow>¿Quién puede aplicar?</Eyebrow>
             <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight text-balance">
-              Are you building something interesting?
+              ¿Estás construyendo algo interesante?
             </h2>
           </div>
           <div className="flex flex-col gap-5 font-sans text-lg md:text-xl leading-relaxed text-brand-white/80 lg:pt-14">
@@ -280,7 +280,7 @@ export function WhoShouldApply() {
               {INDUSTRIES.map((sector, i) => (
                 <li key={sector} className="flex items-center gap-3">
                   <span className={cn("h-2 w-2 rounded-full shrink-0", dotColors[i % dotColors.length])} aria-hidden="true" />
-                  {sector}
+                  {optionLabel(sector)}
                 </li>
               ))}
             </ul>
@@ -310,8 +310,8 @@ export function Apply() {
     <section id="apply" className="scroll-mt-16 bg-brand-cream text-brand-midnight py-24 md:py-32 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto grid lg:grid-cols-[0.75fr_1.25fr] gap-12 lg:gap-20 items-start">
         <div className="flex flex-col gap-6 lg:sticky lg:top-28">
-          <Eyebrow tone="dark">Startup application</Eyebrow>
-          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Apply to pitch.</h2>
+          <Eyebrow tone="dark">Aplicación para startups</Eyebrow>
+          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Aplica para presentar.</h2>
           <p className="font-sans text-lg leading-relaxed text-brand-midnight/75">
             Cinco pasos, alrededor de diez minutos. Tus respuestas se guardan en este dispositivo mientras avanzas.
           </p>
@@ -319,8 +319,8 @@ export function Apply() {
             <p className="font-semibold text-brand-midnight">Ten a mano:</p>
             <ul className="flex flex-col gap-2">
               <li>· El logo de tu empresa (PNG, JPG o SVG)</li>
-              <li>· Una foto del founder (JPG o PNG)</li>
-              <li>· Tu pitch deck en PDF, si lo tienes (opcional)</li>
+              <li>· Una foto del fundador o fundadora (JPG o PNG)</li>
+              <li>· Tu presentación (pitch deck) en PDF, si la tienes (opcional)</li>
             </ul>
           </div>
         </div>
@@ -332,9 +332,9 @@ export function Apply() {
 
 export function Selection() {
   const steps = [
-    { title: "Apply", text: "Envía la información de tu empresa.", color: "bg-brand-green" },
-    { title: "Selection", text: "Nuestro equipo revisará las aplicaciones.", color: "bg-brand-yellow" },
-    { title: "Pitch", text: "Las empresas seleccionadas recibirán una invitación para presentar en vivo.", color: "bg-brand-coral" },
+    { title: "Aplica", text: "Envía la información de tu empresa.", color: "bg-brand-green" },
+    { title: "Selección", text: "Nuestro equipo revisará las aplicaciones.", color: "bg-brand-yellow" },
+    { title: "Presenta", text: "Las empresas seleccionadas recibirán una invitación para presentar en vivo.", color: "bg-brand-coral" },
   ];
 
   return (
@@ -342,9 +342,9 @@ export function Selection() {
       <div className="max-w-[1440px] mx-auto flex flex-col gap-16">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-24">
           <div className="flex flex-col gap-6">
-            <Eyebrow tone="dark">Selection process</Eyebrow>
+            <Eyebrow tone="dark">Proceso de selección</Eyebrow>
             <h2 className="font-sans font-bold text-4xl md:text-5xl leading-[1.05] tracking-tight text-balance">
-              Not every application becomes a pitch. Every application matters.
+              No todas las aplicaciones llegan al escenario. Todas importan.
             </h2>
           </div>
           <p className="font-sans text-lg md:text-xl leading-relaxed text-brand-midnight/80 lg:pt-14">
@@ -374,7 +374,7 @@ export function Selection() {
         </ol>
 
         <p className="font-sans text-base text-brand-midnight/60 border-t border-brand-midnight/10 pt-8">
-          Applications are reviewed individually. Selected companies will be contacted directly.
+          Revisamos cada aplicación de forma individual. Contactaremos directamente a las empresas seleccionadas.
         </p>
       </div>
     </section>
@@ -386,7 +386,7 @@ export function SaveTheDate() {
     pitchNightDateLabel,
     pitchNightTimeLabel,
     pitchNight.city,
-    `${pitchNight.guests} selected guests`,
+    `${pitchNight.guests} invitados seleccionados`,
     pitchNight.locationLabel,
   ];
 
@@ -394,14 +394,14 @@ export function SaveTheDate() {
     <section id="details" className="scroll-mt-20 bg-brand-midnight text-brand-white py-24 md:py-32 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
         <div className="flex flex-col gap-6">
-          <Eyebrow>Event details</Eyebrow>
-          <h2 className="font-sans font-bold text-5xl md:text-7xl leading-[0.98] tracking-tight">Save the date.</h2>
+          <Eyebrow>Detalles del evento</Eyebrow>
+          <h2 className="font-sans font-bold text-5xl md:text-7xl leading-[0.98] tracking-tight">Reserva la fecha.</h2>
           <p className="font-sans text-lg text-brand-white/70 max-w-md leading-relaxed">
-            The exact venue will be shared exclusively with confirmed guests.
+            La ubicación exacta se compartirá únicamente con los invitados confirmados.
           </p>
           <div>
             <TrackedLink href="#apply" location="save_the_date" className={primaryButton}>
-              Apply to Pitch
+              Aplica para presentar
             </TrackedLink>
           </div>
         </div>
@@ -419,7 +419,7 @@ export function SaveTheDate() {
           <dl className="relative mt-16 md:mt-24 flex flex-col divide-y divide-brand-white/15">
             {rows.map((row, i) => (
               <div key={row} className="py-3 first:pt-0">
-                <dt className="sr-only">{["Date", "Time", "City", "Audience", "Location"][i]}</dt>
+                <dt className="sr-only">{["Fecha", "Horario", "Ciudad", "Audiencia", "Ubicación"][i]}</dt>
                 <dd
                   className={cn(
                     "font-sans",
@@ -466,7 +466,7 @@ function SponsorTier({ title, sponsors, large }: { title: string; sponsors: Spon
         </ul>
       ) : (
         <p className={cn("font-sans text-brand-midnight/45", large ? "text-2xl md:text-3xl font-semibold" : "text-lg")}>
-          Open for partners
+          Espacio disponible
         </p>
       )}
     </div>
@@ -478,9 +478,9 @@ export function Sponsors() {
     <section className="bg-brand-cream text-brand-midnight py-24 md:py-32 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-24">
         <div className="flex flex-col gap-6">
-          <Eyebrow tone="dark">Partners</Eyebrow>
+          <Eyebrow tone="dark">Aliados</Eyebrow>
           <h2 className="font-sans font-bold text-4xl md:text-5xl leading-[1.05] tracking-tight text-balance">
-            Made possible by people who believe in new ideas.
+            Posible gracias a quienes creen en las nuevas ideas.
           </h2>
           <p className="font-sans text-lg leading-relaxed text-brand-midnight/75">
             Sunset Connect Pitch Night cuenta con el apoyo de empresas y organizaciones que creen en el emprendimiento,
@@ -493,14 +493,14 @@ export function Sponsors() {
               location="sponsors"
               className="inline-flex items-center justify-center h-14 px-8 rounded-2xl bg-brand-midnight text-brand-white font-sans font-semibold text-lg hover:bg-brand-cobalt transition-colors"
             >
-              Become a Partner
+              Conviértete en aliado
             </TrackedLink>
           </div>
         </div>
         <div className="flex flex-col gap-10 lg:pt-14">
-          <SponsorTier title="Main Partner" sponsors={pitchNight.sponsors.main} large />
-          <SponsorTier title="Community Partners" sponsors={pitchNight.sponsors.community} />
-          <SponsorTier title="Experience Partners" sponsors={pitchNight.sponsors.experience} />
+          <SponsorTier title="Aliado principal" sponsors={pitchNight.sponsors.main} large />
+          <SponsorTier title="Aliados de comunidad" sponsors={pitchNight.sponsors.community} />
+          <SponsorTier title="Aliados de experiencia" sponsors={pitchNight.sponsors.experience} />
         </div>
       </div>
     </section>
@@ -517,18 +517,18 @@ export function FinalCTA() {
       </div>
       <div className="max-w-[1440px] mx-auto flex flex-col gap-8 relative">
         <h2 className="font-sans font-bold text-4xl md:text-6xl lg:text-7xl leading-[1.02] tracking-tight max-w-4xl text-balance">
-          Your next connection could change everything.
+          Tu próxima conexión podría cambiarlo todo.
         </h2>
         <p className="font-sans text-xl md:text-2xl text-brand-white/80 max-w-2xl leading-relaxed text-balance">
-          Whether you&apos;re building a company, exploring new ideas or looking to meet people who can help you move
-          forward, there&apos;s a place for you at Sunset Connect.
+          Ya sea que estés construyendo una empresa, explorando nuevas ideas o buscando personas que te ayuden a
+          avanzar, en Sunset Connect hay un lugar para ti.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mt-4">
           <TrackedLink href="#apply" location="final_cta" className={primaryButton}>
-            Apply to Pitch
+            Aplica para presentar
           </TrackedLink>
           <Link href={pitchNight.links.joinCommunity} className={outlineButtonLight}>
-            Join the Community
+            Únete a la comunidad
           </Link>
         </div>
       </div>
@@ -540,19 +540,19 @@ export function PitchNightFooter() {
   const { links } = pitchNight;
   const items = [
     { label: "Pitch Night 2027", href: "#top" },
-    { label: "Community", href: links.community },
-    { label: "Website", href: links.website },
+    { label: "Comunidad", href: links.community },
+    { label: "Sitio web", href: links.website },
     { label: "Instagram", href: links.instagram, external: true },
     { label: "LinkedIn", href: links.linkedin, external: true },
-    { label: "Contact", href: links.contact },
-    ...(links.privacyPolicy ? [{ label: "Privacy Policy", href: links.privacyPolicy }] : []),
+    { label: "Contacto", href: links.contact },
+    ...(links.privacyPolicy ? [{ label: "Política de privacidad", href: links.privacyPolicy }] : []),
   ];
 
   return (
     <footer className="bg-brand-midnight text-brand-white/70 py-16 px-4 sm:px-6 md:px-12">
       <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row justify-between gap-10 border-t border-brand-white/10 pt-12">
         <div className="flex flex-col gap-5">
-          <Link href="/" className="flex items-center gap-3 text-brand-white" aria-label="Sunset Connect home">
+          <Link href="/" className="flex items-center gap-3 text-brand-white" aria-label="Inicio de Sunset Connect">
             <span className="flex flex-col gap-[3px]" aria-hidden="true">
               <span className="h-[2px] w-6 bg-brand-green" />
               <span className="h-[2px] w-7 bg-brand-yellow translate-x-2" />
@@ -560,9 +560,9 @@ export function PitchNightFooter() {
             </span>
             <span className="font-sans font-bold tracking-tight">Sunset Connect</span>
           </Link>
-          <p className="font-serif italic text-2xl text-brand-white">Connections that move things forward.</p>
+          <p className="font-serif italic text-2xl text-brand-white">Conexiones que hacen avanzar las ideas.</p>
         </div>
-        <nav aria-label="Footer">
+        <nav aria-label="Pie de página">
           <ul className="flex flex-wrap gap-x-8 gap-y-4 font-sans text-sm uppercase tracking-widest font-medium lg:justify-end lg:max-w-xl">
             {items.map((item) => (
               <li key={item.label}>

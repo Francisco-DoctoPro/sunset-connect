@@ -2,6 +2,7 @@
 
 import { useId, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { optionLabel } from "@/lib/pitch-night/application";
 
 const inputBase =
   "w-full rounded-xl border bg-white px-4 py-3 font-sans text-base text-brand-midnight placeholder:text-brand-midnight/35 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-cobalt/40 focus:border-brand-cobalt";
@@ -27,7 +28,7 @@ function FieldShell({
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-sans font-semibold text-brand-midnight text-[15px] leading-snug">
         {label}
-        {optional && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Optional</span>}
+        {optional && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Opcional</span>}
       </label>
       {hint && (
         <p id={`${id}-hint`} className="font-sans text-sm text-brand-midnight/60 -mt-1">
@@ -163,8 +164,8 @@ export function ChoiceGroup<T extends string>(props: ChoiceProps<T>) {
     >
       <legend className="font-sans font-semibold text-brand-midnight text-[15px] leading-snug mb-2">
         {label}
-        {optional && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Optional</span>}
-        {props.multiple && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Select all that apply</span>}
+        {optional && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Opcional</span>}
+        {props.multiple && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Selecciona todas las que apliquen</span>}
       </legend>
       {hint && (
         <p id={`${id}-hint`} className="font-sans text-sm text-brand-midnight/60 -mt-2">
@@ -200,7 +201,7 @@ export function ChoiceGroup<T extends string>(props: ChoiceProps<T>) {
                 }}
                 className="sr-only"
               />
-              {option}
+              {optionLabel(option)}
             </label>
           );
         })}
@@ -246,7 +247,7 @@ export function FileField({
     <div className="flex flex-col gap-2">
       <span className="font-sans font-semibold text-brand-midnight text-[15px] leading-snug">
         {label}
-        {optional && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Optional</span>}
+        {optional && <span className="ml-2 font-normal text-brand-midnight/50 text-sm">Opcional</span>}
       </span>
       <div
         className={cn(
@@ -269,7 +270,7 @@ export function FileField({
           htmlFor={id}
           className="shrink-0 cursor-pointer rounded-full bg-brand-cream px-4 py-2 font-sans text-sm font-semibold text-brand-midnight hover:bg-brand-midnight hover:text-brand-white transition-colors"
         >
-          {file ? "Change" : "Choose file"}
+          {file ? "Cambiar" : "Elegir archivo"}
         </label>
         <div className="min-w-0 flex-1 font-sans text-sm">
           {file ? (
@@ -296,7 +297,7 @@ export function FileField({
             }}
             className="shrink-0 font-sans text-sm text-brand-midnight/60 underline underline-offset-4 hover:text-brand-midnight"
           >
-            Remove
+            Quitar
           </button>
         )}
       </div>
@@ -340,7 +341,7 @@ export function ConsentCheckbox({
         />
         <span>
           {label}
-          {optional && <span className="ml-2 text-brand-midnight/50 text-sm">Optional</span>}
+          {optional && <span className="ml-2 text-brand-midnight/50 text-sm">Opcional</span>}
         </span>
       </label>
       {error && (
