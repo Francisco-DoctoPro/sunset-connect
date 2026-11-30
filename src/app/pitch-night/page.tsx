@@ -16,7 +16,7 @@ import {
 } from "@/components/pitch-night/sections";
 
 const title = "Pitch Night 2027 — Sunset Connect";
-const description = `Ideas que vale la pena compartir. Personas que vale la pena conocer. ${pitchNightDateLabel}, ${pitchNight.city}. Aplica para presentar tu startup ante ${pitchNight.guests} invitados seleccionados.`;
+const description = `Ideas que vale la pena compartir. Personas que vale la pena conocer. ${pitchNightDateLabel}, ${pitchNight.city}. Regístrate o aplica para presentar tu startup ante ${pitchNight.guests} invitados seleccionados.`;
 
 export const metadata: Metadata = {
   title,

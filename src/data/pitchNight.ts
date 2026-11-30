@@ -16,9 +16,9 @@ export const pitchNight = {
   companies: "5–7",
   pitchMinutes: 4,
   questionMinutes: 3,
-  access: "Acceso gratuito con aplicación y confirmación previas.",
-  // Keep false until the privacy policy is published (links.privacyPolicy).
-  applicationsOpen: false,
+  access: "Acceso gratuito con registro y confirmación previos.",
+  // Requires a published privacy policy (links.privacyPolicy).
+  applicationsOpen: true,
 
   featuredCompany: {
     name: "Fintezia",
@@ -41,10 +41,17 @@ export const pitchNight = {
     instagram: config.social.instagram,
     linkedin: config.social.linkedin,
     contact: `mailto:${config.social.email}`,
-    // Set once a privacy policy is published. The footer link is hidden while null.
-    privacyPolicy: null as string | null,
+    // Public Luma event page (e.g. https://lu.ma/xxxx). Luma handles attendee registration,
+    // confirmation, the exact location and reminders. Registration buttons show
+    // "abrirá pronto" while null.
+    luma: null as string | null,
+    // The footer link is hidden while null.
+    privacyPolicy: "/privacidad" as string | null,
   },
 };
+
+// Links to this hash open the startup application directly in the registration section.
+export const PITCH_HASH = "#presentar";
 
 const eventDate = new Date(pitchNight.startsAt);
 const eventEnd = new Date(pitchNight.endsAt);

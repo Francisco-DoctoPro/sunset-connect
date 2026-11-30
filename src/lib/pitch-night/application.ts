@@ -124,11 +124,12 @@ export const OPTION_LABELS: Record<string, string> = {
 export const optionLabel = (value: string) => OPTION_LABELS[value] ?? value;
 
 // Bump when the consent wording below changes, so each record shows what was accepted.
-export const CONSENT_VERSION = "2026-11-26-es";
+export const CONSENT_VERSION = "2026-11-30-es";
 
 export const CONSENTS = {
   accuracyConsent: "Confirmo que la información enviada es correcta.",
-  privacyConsent: "Autorizo a Sunset Connect a revisar esta aplicación para la selección del evento.",
+  privacyConsent:
+    "He leído la política de privacidad y autorizo a Sunset Connect a usar mis datos para revisar esta aplicación y seleccionar a las empresas del evento.",
   contactConsent: "Acepto que me contacten en relación con esta aplicación.",
   marketingConsent:
     "Si mi empresa es seleccionada, autorizo a Sunset Connect a mostrarla, junto con mi perfil como fundador/a y la información enviada, en su sitio web, boletín y redes sociales.",

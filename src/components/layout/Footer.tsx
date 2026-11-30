@@ -20,6 +20,7 @@ export function Footer() {
           <Link href={config.social.instagram} className="hover:text-brand-white transition-colors" target="_blank" rel="noopener noreferrer">Instagram</Link>
           <Link href={config.social.linkedin} className="hover:text-brand-white transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</Link>
           <a href={`mailto:${config.social.email}`} className="hover:text-brand-white transition-colors">Email</a>
+          <Link href="/privacidad" className="hover:text-brand-white transition-colors">Privacidad</Link>
         </div>
       </div>
     </footer>

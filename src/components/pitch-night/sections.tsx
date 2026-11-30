@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { pitchNight, pitchNightDateLabel, pitchNightTimeLabel, type Sponsor } from "@/data/pitchNight";
+import { PITCH_HASH, pitchNight, pitchNightDateLabel, pitchNightTimeLabel, type Sponsor } from "@/data/pitchNight";
 import { INDUSTRIES, optionLabel } from "@/lib/pitch-night/application";
-import { ApplicationForm } from "./ApplicationForm";
+import { Registration } from "./Registration";
 import { HeroGraphic, TrackedLink } from "./client";
 
 const primaryButton =
@@ -53,12 +53,12 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <TrackedLink href="#apply" location="hero" className={primaryButton}>
+            <TrackedLink href="#apply" event="pitch_night_register_click" location="hero" className={primaryButton}>
+              Regístrate
+            </TrackedLink>
+            <TrackedLink href={PITCH_HASH} location="hero" className={outlineButtonLight}>
               Aplica para presentar
             </TrackedLink>
-            <a href="#experience" className={outlineButtonLight}>
-              Descubre la experiencia
-            </a>
           </div>
         </div>
 
@@ -307,16 +307,32 @@ export function WhoShouldApply() {
 
 export function Apply() {
   return (
-    <section id="apply" className="scroll-mt-16 bg-brand-cream text-brand-midnight py-24 md:py-32 px-4 sm:px-6 md:px-12">
+    <section id="apply" className="relative scroll-mt-16 bg-brand-cream text-brand-midnight py-24 md:py-32 px-4 sm:px-6 md:px-12">
+      {/* Target for #presentar links, which open the startup application directly. */}
+      <span id={PITCH_HASH.slice(1)} className="absolute top-0 scroll-mt-16" aria-hidden="true" />
       <div className="max-w-[1440px] mx-auto grid lg:grid-cols-[0.75fr_1.25fr] gap-12 lg:gap-20 items-start">
         <div className="flex flex-col gap-6 lg:sticky lg:top-28">
-          <Eyebrow tone="dark">Aplicación para startups</Eyebrow>
-          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Aplica para presentar.</h2>
+          <Eyebrow tone="dark">Registro</Eyebrow>
+          <h2 className="font-sans font-bold text-4xl md:text-6xl leading-[1.02] tracking-tight">Reserva tu lugar.</h2>
           <p className="font-sans text-lg leading-relaxed text-brand-midnight/75">
-            Cinco pasos, alrededor de diez minutos. Tus respuestas se guardan en este dispositivo mientras avanzas.
+            Cupos limitados a {pitchNight.guests} invitados. Elige cómo quieres participar.
           </p>
+          <dl className="flex flex-col gap-5 font-sans text-base border-t border-brand-midnight/10 pt-6">
+            <div className="flex flex-col gap-1">
+              <dt className="font-semibold text-brand-midnight">Asistentes</dt>
+              <dd className="text-brand-midnight/75 leading-relaxed">
+                Te registras en Luma. Ahí recibes la confirmación, la ubicación exacta y los recordatorios.
+              </dd>
+            </div>
+            <div className="flex flex-col gap-1">
+              <dt className="font-semibold text-brand-midnight">Startups que quieren presentar</dt>
+              <dd className="text-brand-midnight/75 leading-relaxed">
+                Primero completas la aplicación aquí (cinco pasos, unos diez minutos) y después tu registro en Luma.
+              </dd>
+            </div>
+          </dl>
           <div className="flex flex-col gap-3 font-sans text-base text-brand-midnight/75 border-t border-brand-midnight/10 pt-6">
-            <p className="font-semibold text-brand-midnight">Ten a mano:</p>
+            <p className="font-semibold text-brand-midnight">Si vas a presentar, ten a mano:</p>
             <ul className="flex flex-col gap-2">
               <li>· El logo de tu empresa (PNG, JPG o SVG)</li>
               <li>· Una foto del fundador o fundadora (JPG o PNG)</li>
@@ -324,7 +340,7 @@ export function Apply() {
             </ul>
           </div>
         </div>
-        <ApplicationForm />
+        <Registration />
       </div>
     </section>
   );
@@ -400,8 +416,8 @@ export function SaveTheDate() {
             La ubicación exacta se compartirá únicamente con los invitados confirmados.
           </p>
           <div>
-            <TrackedLink href="#apply" location="save_the_date" className={primaryButton}>
-              Aplica para presentar
+            <TrackedLink href="#apply" event="pitch_night_register_click" location="save_the_date" className={primaryButton}>
+              Regístrate
             </TrackedLink>
           </div>
         </div>
@@ -524,12 +540,12 @@ export function FinalCTA() {
           avanzar, en Sunset Connect hay un lugar para ti.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mt-4">
-          <TrackedLink href="#apply" location="final_cta" className={primaryButton}>
+          <TrackedLink href="#apply" event="pitch_night_register_click" location="final_cta" className={primaryButton}>
+            Regístrate
+          </TrackedLink>
+          <TrackedLink href={PITCH_HASH} location="final_cta" className={outlineButtonLight}>
             Aplica para presentar
           </TrackedLink>
-          <Link href={pitchNight.links.joinCommunity} className={outlineButtonLight}>
-            Únete a la comunidad
-          </Link>
         </div>
       </div>
     </section>

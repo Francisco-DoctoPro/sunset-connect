@@ -6,6 +6,9 @@
 export type PitchNightEvent =
   | "pitch_night_view"
   | "pitch_night_apply_click"
+  | "pitch_night_register_click"
+  | "pitch_night_role_select"
+  | "pitch_night_luma_click"
   | "pitch_night_form_start"
   | "pitch_night_form_step"
   | "pitch_night_form_submit"

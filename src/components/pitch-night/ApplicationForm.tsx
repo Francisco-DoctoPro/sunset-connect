@@ -26,6 +26,7 @@ import {
   type FileKind,
 } from "@/lib/pitch-night/application";
 import { ChoiceGroup, ConsentCheckbox, FileField, TextArea, TextField } from "./fields";
+import { LumaLink } from "./client";
 
 const STEPS = [
   { label: "Sobre ti", title: "Primero, queremos conocerte.", color: "bg-brand-green" },
@@ -101,7 +102,20 @@ async function uploadToSignedUrl(signedUrl: string, file: File) {
   if (!res.ok) throw new Error(`Upload failed with ${res.status}`);
 }
 
-export function ApplicationForm() {
+function BackLink({ onBack }: { onBack?: () => void }) {
+  if (!onBack) return null;
+  return (
+    <button
+      type="button"
+      onClick={onBack}
+      className="self-start font-sans text-sm font-semibold text-brand-midnight/60 hover:text-brand-midnight underline underline-offset-4"
+    >
+      ← Cambiar cómo quiero participar
+    </button>
+  );
+}
+
+export function ApplicationForm({ onBack }: { onBack?: () => void }) {
   const [values, setValues] = useState<ApplicationValues>(emptyApplication);
   const [files, setFiles] = useState<Files>({ pitchDeck: null, companyLogo: null, founderPhoto: null });
   const [step, setStep] = useState(0);
@@ -299,8 +313,29 @@ export function ApplicationForm() {
           <div className="font-sans text-lg text-brand-white/80 leading-relaxed flex flex-col gap-4" role="status">
             <p>Recibimos tu aplicación correctamente.</p>
             <p>Nuestro equipo revisará tu empresa y contactará directamente a las empresas seleccionadas.</p>
-            <p>Gracias por tu interés en ser parte de Sunset Connect Pitch Night 2027.</p>
-            <p className="text-brand-yellow font-semibold">¡Nos vemos pronto!</p>
+          </div>
+          <div className="flex flex-col gap-4 rounded-2xl bg-brand-white/10 border border-brand-white/15 p-6">
+            <p className="font-sans text-sm font-semibold uppercase tracking-widest text-brand-yellow">Último paso</p>
+            {pitchNight.links.luma ? (
+              <>
+                <p className="font-sans text-lg text-brand-white leading-relaxed">
+                  Completa tu registro en Luma. Ahí recibirás la confirmación, la ubicación exacta y los recordatorios
+                  del evento.
+                </p>
+                <LumaLink
+                  location="application_success"
+                  role="founder"
+                  className="self-start inline-flex items-center justify-center gap-2 h-14 px-8 rounded-2xl bg-brand-coral text-white font-sans font-semibold text-lg hover:bg-[#FF4049] transition-colors"
+                >
+                  Completar registro en Luma <span aria-hidden="true">↗</span>
+                </LumaLink>
+              </>
+            ) : (
+              <p className="font-sans text-lg text-brand-white leading-relaxed">
+                Te enviaremos el enlace de registro en Luma para recibir la confirmación, la ubicación exacta y los
+                recordatorios del evento.
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -310,6 +345,7 @@ export function ApplicationForm() {
   if (!pitchNight.applicationsOpen) {
     return (
       <div className="rounded-[28px] bg-white p-8 md:p-12 font-sans text-brand-midnight flex flex-col gap-4">
+        <BackLink onBack={onBack} />
         <span className="h-[5px] w-16 rounded-full bg-brand-yellow" aria-hidden="true" />
         <p className="text-2xl md:text-3xl font-bold tracking-tight">Las aplicaciones abrirán pronto.</p>
         <p className="text-brand-midnight/70 leading-relaxed">
@@ -319,6 +355,15 @@ export function ApplicationForm() {
           </a>{" "}
           y te avisaremos cuando abran las aplicaciones.
         </p>
+        {pitchNight.links.luma && (
+          <p className="text-brand-midnight/70 leading-relaxed">
+            Mientras tanto, puedes{" "}
+            <LumaLink location="application_closed" role="founder" className="font-semibold text-brand-cobalt underline underline-offset-4">
+              registrarte como asistente en Luma
+            </LumaLink>
+            .
+          </p>
+        )}
       </div>
     );
   }
@@ -330,6 +375,7 @@ export function ApplicationForm() {
     <div ref={containerRef} className="scroll-mt-28 rounded-[28px] bg-white/70 border border-brand-midnight/10 p-6 sm:p-8 md:p-12">
       {/* Progress */}
       <div className="flex flex-col gap-4 mb-10">
+        <BackLink onBack={step === 0 ? onBack : undefined} />
         <div className="flex items-baseline justify-between gap-4 font-sans">
           <span className="text-sm font-semibold uppercase tracking-widest text-brand-midnight/60">
             Paso {step + 1} de {STEPS.length}
@@ -460,6 +506,15 @@ export function ApplicationForm() {
             <TextArea name="additionalNotes" label="¿Algo más que debamos saber?" optional value={values.additionalNotes} onChange={(v) => set("additionalNotes", v)} error={err("additionalNotes")} />
 
             <div className="flex flex-col gap-4 border-t border-brand-midnight/10 pt-8">
+              {pitchNight.links.privacyPolicy && (
+                <p className="font-sans text-sm text-brand-midnight/65">
+                  Lee cómo usamos y protegemos tus datos en nuestra{" "}
+                  <a href={pitchNight.links.privacyPolicy} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-cobalt underline underline-offset-4">
+                    política de privacidad
+                  </a>
+                  .
+                </p>
+              )}
               <ConsentCheckbox name="accuracyConsent" label={CONSENTS.accuracyConsent} checked={values.accuracyConsent} onChange={(v) => set("accuracyConsent", v)} error={err("accuracyConsent")} />
               <ConsentCheckbox name="privacyConsent" label={CONSENTS.privacyConsent} checked={values.privacyConsent} onChange={(v) => set("privacyConsent", v)} error={err("privacyConsent")} />
               <ConsentCheckbox name="contactConsent" label={CONSENTS.contactConsent} checked={values.contactConsent} onChange={(v) => set("contactConsent", v)} error={err("contactConsent")} />

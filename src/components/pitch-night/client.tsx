@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { track, type PitchNightEvent } from "@/lib/analytics";
+import { pitchNight } from "@/data/pitchNight";
 
 export function PitchNightView() {
   useEffect(() => {
@@ -28,15 +29,53 @@ export function TrackedLink({
   children: ReactNode;
   external?: boolean;
 }) {
+  const onClick = () => track(event, { location });
+  // Plain anchors for in-page links so the browser fires hashchange (the registration
+  // section listens for #presentar).
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
   return (
     <Link
       href={href}
       className={className}
-      onClick={() => track(event, { location })}
+      onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
     </Link>
+  );
+}
+
+// Outbound link to the Luma event. Returns null while links.luma isn't configured,
+// so callers render their own "abrirá pronto" fallback.
+export function LumaLink({
+  location,
+  role,
+  className,
+  children,
+}: {
+  location: string;
+  role?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const href = pitchNight.links.luma;
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={() => track("pitch_night_luma_click", role ? { location, role } : { location })}
+    >
+      {children}
+    </a>
   );
 }
 
@@ -75,10 +114,11 @@ export function PitchNightHeader() {
 
       <TrackedLink
         href="#apply"
+        event="pitch_night_register_click"
         location="header"
         className="h-10 px-5 inline-flex items-center rounded-2xl bg-brand-coral text-white font-sans font-semibold text-sm hover:bg-[#FF4049] transition-colors"
       >
-        Aplica para presentar
+        Regístrate
       </TrackedLink>
     </header>
   );
