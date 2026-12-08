@@ -41,10 +41,10 @@ export const pitchNight = {
     instagram: config.social.instagram,
     linkedin: config.social.linkedin,
     contact: `mailto:${config.social.email}`,
-    // Public Luma event page (e.g. https://lu.ma/xxxx). Luma handles attendee registration,
+    // Public Luma event page. Luma handles attendee registration,
     // confirmation, the exact location and reminders. Registration buttons show
     // "abrirá pronto" while null.
-    luma: null as string | null,
+    luma: "https://luma.com/wncxdqfx" as string | null,
     // The footer link is hidden while null.
     privacyPolicy: "/privacidad" as string | null,
   },
