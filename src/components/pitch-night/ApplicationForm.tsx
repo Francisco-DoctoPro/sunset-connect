@@ -33,7 +33,7 @@ const STEPS = [
   { label: "Tu empresa", title: "Cuéntanos qué estás construyendo.", color: "bg-brand-yellow" },
   { label: "Tu negocio", title: "Ayúdanos a entender tu negocio.", color: "bg-brand-coral" },
   { label: "Tracción y oportunidades", title: "Muéstranos lo que has logrado.", color: "bg-brand-orange" },
-  { label: "Tu presentación", title: "¿Por qué deberíamos seleccionar tu empresa?", color: "bg-brand-cobalt" },
+  { label: "Tu presentación", title: "Comparte tu pitch.", color: "bg-brand-cobalt" },
 ];
 
 const STEP_OF_FIELD: Record<string, number> = Object.fromEntries(
@@ -490,10 +490,6 @@ export function ApplicationForm({ onBack }: { onBack?: () => void }) {
 
         {step === 4 && (
           <div className="flex flex-col gap-6">
-            <TextArea name="reasonToPitch" label="¿Por qué quieres presentar en Sunset Connect Pitch Night?" value={values.reasonToPitch} onChange={(v) => set("reasonToPitch", v)} error={err("reasonToPitch")} />
-            <TextArea name="mainMessage" label="¿Cuál es el mensaje principal que quieres que la audiencia recuerde?" value={values.mainMessage} onChange={(v) => set("mainMessage", v)} error={err("mainMessage")} />
-            <TextArea name="desiredConnections" label="¿Qué conexiones específicas te gustaría hacer?" value={values.desiredConnections} onChange={(v) => set("desiredConnections", v)} error={err("desiredConnections")} />
-
             <div className="grid gap-6">
               <FileField name="pitchDeck" label="Sube tu presentación (pitch deck)" optional hint="PDF, máximo 15 MB." accept="application/pdf,.pdf" file={files.pitchDeck} onChange={(f) => setFile("pitchDeck", f)} error={err("pitchDeck")} />
               <FileField name="companyLogo" label="Logo de la empresa" hint="PNG, JPG o SVG, máximo 5 MB." accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg" file={files.companyLogo} onChange={(f) => setFile("companyLogo", f)} error={err("companyLogo")} />

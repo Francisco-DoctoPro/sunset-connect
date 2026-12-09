@@ -251,9 +251,6 @@ export const stepSchemas = [
     expectedValue: longText,
   }),
   z.object({
-    reasonToPitch: longText,
-    mainMessage: longText,
-    desiredConnections: longText,
     pitchVideoUrl: optionalUrl(
       ["youtube.com", "youtu.be", "vimeo.com", "loom.com"],
       "Usa un enlace de YouTube, Vimeo o Loom.",
@@ -309,9 +306,6 @@ export const emptyApplication: ApplicationValues = {
   achievements: "",
   needs: [],
   expectedValue: "",
-  reasonToPitch: "",
-  mainMessage: "",
-  desiredConnections: "",
   pitchVideoUrl: "",
   canAttend: "",
   representative: "",
