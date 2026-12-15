@@ -1,8 +1,12 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { adminConfigured, isAdmin } from "@/lib/admin/session";
 import { LoginForm } from "./LoginForm";
 
 export default async function LoginPage() {
+  // ADMIN_PASSWORD must be read per request: without this the page could be
+  // prerendered at build time and keep showing "not configured".
+  await connection();
   if (await isAdmin()) redirect("/admin/pitch-night");
 
   return (

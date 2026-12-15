@@ -64,9 +64,10 @@ export async function deleteAdminSession() {
 }
 
 export async function isAdmin() {
+  // Read the cookie first so every caller is rendered per request.
+  const value = (await cookies()).get(COOKIE)?.value ?? "";
   const key = signingKey();
   if (!key) return false;
-  const value = (await cookies()).get(COOKIE)?.value ?? "";
   const [expires, signature] = value.split(".");
   if (!expires || !signature) return false;
   if (!safeEqual(signature, sign(expires, key))) return false;
