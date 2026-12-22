@@ -462,7 +462,13 @@ function SponsorTier({ title, sponsors, large }: { title: string; sponsors: Spon
       {sponsors.length ? (
         <ul className="flex flex-wrap items-center gap-10">
           {sponsors.map((s) => {
-            const logo = (
+            const logo = s.onDark ? (
+              <span className="block rounded-2xl bg-brand-midnight p-6 transition-colors group-hover:bg-brand-cobalt">
+                <span className={cn("relative block", large ? "h-40 w-52" : "h-32 w-40")}>
+                  <Image src={s.logo} alt={s.name} fill className="object-contain" sizes="208px" />
+                </span>
+              </span>
+            ) : (
               <span className={cn("relative block", large ? "h-16 w-52" : "h-12 w-40")}>
                 <Image src={s.logo} alt={s.name} fill className="object-contain" sizes="208px" />
               </span>
@@ -470,7 +476,7 @@ function SponsorTier({ title, sponsors, large }: { title: string; sponsors: Spon
             return (
               <li key={s.name}>
                 {s.link ? (
-                  <a href={s.link} target="_blank" rel="noopener noreferrer">
+                  <a href={s.link} target="_blank" rel="noopener noreferrer" className="group block">
                     {logo}
                   </a>
                 ) : (

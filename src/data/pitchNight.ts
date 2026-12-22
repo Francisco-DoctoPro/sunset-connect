@@ -1,6 +1,7 @@
 import { config } from "@/data/config";
 
-export type Sponsor = { name: string; logo: string; link?: string };
+// Set onDark for white logos: they are shown on a dark tile instead of the cream section.
+export type Sponsor = { name: string; logo: string; link?: string; onDark?: boolean };
 
 export const pitchNight = {
   name: "Sunset Connect Pitch Night 2027",
@@ -30,7 +31,14 @@ export const pitchNight = {
   sponsors: {
     main: [] as Sponsor[],
     community: [] as Sponsor[],
-    experience: [] as Sponsor[],
+    experience: [
+      {
+        name: "Cervecería Surmont",
+        logo: "/images/logo-surmont.webp",
+        link: "https://www.instagram.com/cerveceria.surmont/",
+        onDark: true,
+      },
+    ] as Sponsor[],
   },
 
   links: {
