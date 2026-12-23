@@ -29,7 +29,9 @@ export const pitchNight = {
 
   // Only list sponsors once they have authorized it. Empty tiers render as open slots.
   sponsors: {
-    main: [] as Sponsor[],
+    main: [
+      { name: "Prodentec", logo: "/images/logo-prodentec.png", link: "https://www.prodentec.com.ec/" },
+    ] as Sponsor[],
     community: [{ name: "Lazo", logo: "/images/logo-lazo.png", link: "https://www.lazo.us/" }] as Sponsor[],
     experience: [
       {

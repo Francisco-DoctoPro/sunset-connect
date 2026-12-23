@@ -469,8 +469,8 @@ function SponsorTier({ title, sponsors, large }: { title: string; sponsors: Spon
                 </span>
               </span>
             ) : (
-              <span className={cn("relative block", large ? "h-16 w-52" : "h-12 w-40")}>
-                <Image src={s.logo} alt={s.name} fill className="object-contain" sizes="208px" />
+              <span className={cn("relative block", large ? "h-16 w-72" : "h-12 w-40")}>
+                <Image src={s.logo} alt={s.name} fill className="object-contain" sizes={large ? "288px" : "160px"} />
               </span>
             );
             return (
